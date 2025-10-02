@@ -1,0 +1,20 @@
+import wollok.game.*
+import controladorJugador.*
+import enemigo.*
+
+program wollokKnight {
+    game.boardGround("background.png")
+    game.addVisualCharacter(jugador)
+    game.addVisual(colisionAtaque)
+    game.addVisual(enemigo)
+    game.height(21)
+    game.width(38)
+    
+    game.onTick(10, "movimiento enemigo", {enemigo.cambiarPosicion()})
+    keyboard.right().onPressDo{jugador.cambiarDireccion("wollokKnightRight")}
+    keyboard.up().onPressDo{jugador.cambiarDireccion("wollokKnightUp")}
+    keyboard.left().onPressDo{jugador.cambiarDireccion("wollokKnightLeft")}
+    keyboard.down().onPressDo{jugador.cambiarDireccion("wollokKnightDown")}
+
+    game.start()
+}
