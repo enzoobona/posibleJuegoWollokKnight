@@ -1,29 +1,42 @@
 import wollok.game.*
+import controladorJugador.*
 
 object enemigo {
-    const x = 0.randomUpTo(game.width() - 2).truncate(0)
-    const y = 0.randomUpTo(game.height() - 4).truncate(0) 
+    const x = 3
+    const y = 5
+
+    var property vida = 100
+    var ir = true
+
+    method getVida() = vida
+    method setVida(v){
+        vida = v
+    }
 
     var property position = game.at(x, y)
 
     method image() = "enemigo.png"
 
-    method position() = position
+    method cambiarDireccion(){
+        const xfinal = x+5
+        if(position.x() == x){
+            ir = true
+        } else if(position.x() == xfinal){
+            ir = false
+        }
 
-    //falta hacer que se mueva :(
-    method cambiarPosicion(){
-        var dir = 0
-        const xfinal = x+10
-
-        if(self.position().x() == x){
-            dir = 0
-        } else if(self.position().x() == xfinal){
-            dir = 1
-        } else if(dir == 0){
+        if(ir){
             position = position.right(1)
-        } else if(dir == 1){
+        } else {
             position = position.left(1)
         }
+    }
+
+    method position() = position
+
+    method atacar(atacado) {
+        const v = atacado.getVida()
+        atacado.setVida(v-10) 
     }
 
     

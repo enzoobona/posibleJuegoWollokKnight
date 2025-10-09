@@ -2,11 +2,15 @@ import wollok.game.*
 
 
 object jugador {
-    var property position = game.center()
-    var property direccion = "wollokKnightDown"
+    var property position = game.origin()
+    var property direccion = "wollokKnightAbajo"
     var property vida = 100
 
-    method vida() = vida
+    method getVida() = vida
+    method setVida(v) {
+        vida = v
+    }
+
     method direccion() = direccion
     method position() = position
     method cambiarDireccion(cambio) {
@@ -20,15 +24,19 @@ object jugador {
 object colisionAtaque {
 
     method position() {
-        if (jugador.direccion() == "wollokKnightUp") {
-            return jugador.position().up(4)
-        } else if (jugador.direccion() == "wollokKnightDown") {
-            return jugador.position().down(4)
-        } else if (jugador.direccion() == "wollokKnightLeft") {
-            return jugador.position().left(4)
+        if (jugador.direccion() == "wollokKnightArriba") {
+            return jugador.position().up(1)
+        } else if (jugador.direccion() == "wollokKnightAbajo") {
+            return jugador.position().down(1)
+        } else if (jugador.direccion() == "wollokKnightIzquierda") {
+            return jugador.position().left(1)
         } else {
-            return jugador.position().right(4)
+            return jugador.position().right(1)
         }
     }
 
+    method atacar(atacado) {
+        const vida = atacado.getVida()
+        atacado.setVida(vida-10) 
+    }
 }

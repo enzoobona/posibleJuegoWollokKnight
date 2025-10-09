@@ -4,17 +4,34 @@ import enemigo.*
 
 program wollokKnight {
     game.boardGround("background.png")
+    game.cellSize(140)
     game.addVisualCharacter(jugador)
     game.addVisual(colisionAtaque)
     game.addVisual(enemigo)
-    game.height(21)
-    game.width(38)
+    game.height(10)
+    game.width(20)
     
-    game.onTick(10, "movimiento enemigo", {enemigo.cambiarPosicion()})
-    keyboard.right().onPressDo{jugador.cambiarDireccion("wollokKnightRight")}
-    keyboard.up().onPressDo{jugador.cambiarDireccion("wollokKnightUp")}
-    keyboard.left().onPressDo{jugador.cambiarDireccion("wollokKnightLeft")}
-    keyboard.down().onPressDo{jugador.cambiarDireccion("wollokKnightDown")}
+    game.onTick(1000, "movimiento enemigo", {enemigo.cambiarDireccion()})
+    keyboard.right().onPressDo{jugador.cambiarDireccion("wollokKnightDerecha")}
+    keyboard.up().onPressDo{jugador.cambiarDireccion("wollokKnightArriba")}
+    keyboard.left().onPressDo{jugador.cambiarDireccion("wollokKnightIzquierda")}
+    keyboard.down().onPressDo{jugador.cambiarDireccion("wollokKnightAbajo")}
+    game.onCollideDo(enemigo, {j => 
+        enemigo.atacar(j)
+        game.say(j, "Tengo " + j.getVida() +" de vida")
+        if(jugador.getVida() == 0){
+            game.removeVisual(jugador)
+        }
+    })
+    game.onCollideDo(colisionAtaque, {e => keyboard.z().onPressDo{
+            colisionAtaque.atacar(e)
+            game.say(e, "Tengo " + e.getVida() +" de vida")
+            if(enemigo.getVida() == 0){
+                game.removeVisual(enemigo)
+            }
+        }
+    })
 
+    
     game.start()
 }
